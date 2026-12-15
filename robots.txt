@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rifat-rho.vercel.app/sitemap.xml
+Sitemap: https://rifat-hosen.vercel.app/sitemap.xml
