@@ -119,9 +119,24 @@
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending…";
+    /* Hard 10s timeout: the form must NEVER hang on "Sending…" —
+       on timeout/error the client gets a WhatsApp fallback instead. */
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    function showFallback() {
+      var msg = "Assalamu alaikum Rifat, my review for your work:%0A" +
+        encodeURIComponent(rating + "/5 stars — " + work + "\n" + text + "\n— " + name);
+      err.innerHTML = 'Direct sending did not work. Your review is not lost — ' +
+        '<a href="https://wa.me/8801312812139?text=' + msg +
+        '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;font-weight:700">' +
+        "tap here to send it on WhatsApp instead →</a> It will appear here after Rifat approves it.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send review →";
+    }
     fetch("https://formsubmit.co/ajax/rifathosen24x@gmail.com", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
+      signal: controller ? controller.signal : undefined,
       body: JSON.stringify({
         _subject: "New RIFAT website review (pending approval): " + rating + " stars from " + name,
         _template: "table",
@@ -132,23 +147,23 @@
         "Contact (private)": contact || "(not given)",
         Status: "PENDING — approve before publishing on rifat-hosen.vercel.app/#reviews"
       })
-    }).then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function () {
+    }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json().catch(function () { return {}; });
+      })
+      .then(function (data) {
+        /* FormSubmit returns {success:"true"}; anything else (e.g. the
+           one-time activation pending) must not fake a success. */
+        if (data && data.success !== undefined && String(data.success) !== "true") throw new Error("not accepted");
         localStorage.setItem("rifat-review-last", String(Date.now()));
         form.querySelectorAll("input,select,textarea,button").forEach(function (el) { el.disabled = true; });
         success.classList.add("show");
         success.scrollIntoView({ behavior: "smooth", block: "center" });
       })
       .catch(function () {
-        /* Fallback: hand the review to WhatsApp/email pre-filled, so a
-           client review is never lost even if the form service is down. */
-        var msg = "Assalamu alaikum Rifat, my review for your work:%0A" +
-          encodeURIComponent(rating + "/5 stars — " + work + "\n" + text + "\n— " + name);
-        err.innerHTML = 'Direct sending failed. <a href="https://wa.me/8801312812139?text=' + msg +
-          '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">' +
-          "Tap here to send it on WhatsApp instead →</a> It will appear after Rifat approves it.";
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Send review →";
+        if (timer) clearTimeout(timer);
+        showFallback();
       });
   });
 })();
