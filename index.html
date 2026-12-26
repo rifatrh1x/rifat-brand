@@ -58,7 +58,7 @@
   </a>
   <nav class="topnav" aria-label="Primary">
     <a href="#build">Build</a><a href="#work">Work</a><a href="#milr">Milr</a>
-    <a href="#process">Process</a><a href="#founder">Founder</a><a href="#contact">Contact</a>
+    <a href="#process">Process</a><a href="#founder">Founder</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
   </nav>
   <div class="head-actions">
     <button id="paletteBtn" class="chip-btn" type="button" aria-label="Open command palette">⌘K</button>
@@ -74,8 +74,9 @@
     <a href="#milr"><em>03</em>Try Milr AI</a>
     <a href="#process"><em>04</em>How we work</a>
     <a href="#founder"><em>05</em>Founder</a>
-    <a href="#faq"><em>06</em>FAQ</a>
-    <a href="#contact"><em>07</em>Start a project</a>
+    <a href="#reviews"><em>06</em>Client reviews</a>
+    <a href="#faq"><em>07</em>FAQ</a>
+    <a href="#contact"><em>08</em>Start a project</a>
   </nav>
   <p class="menu-foot mono">TANGAIL 1900 · BANGLADESH · <span class="clock">--:--:--</span></p>
 </div>
@@ -256,10 +257,53 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="section" data-rail="09 / FAQ">
+<!-- REVIEWS -->
+<section id="reviews" class="section reviews" data-rail="09 / REVIEWS">
   <div class="sec-head">
-    <p class="mono kicker reveal">09 // QUESTIONS</p>
+    <p class="mono kicker reveal">09 // CLIENT REVIEWS</p>
+    <h2 class="reveal">Real clients.<br><em>Real words.</em></h2>
+    <p class="sec-copy reveal">Every review here is from a real client, approved by Rifat before it appears. No invented ratings, no stock faces — if nobody has reviewed yet, this wall says so honestly.</p>
+    <div class="review-summary reveal" id="reviewSummary" aria-live="polite"></div>
+  </div>
+  <div class="review-wall" id="reviewWall"></div>
+  <div class="review-cta reveal">
+    <div>
+      <h3>Worked with Rifat?</h3>
+      <p>Tell people how it went — in English or Bangla. No account, no login. It takes under a minute.</p>
+    </div>
+    <button class="btn btn-primary magnetic" id="writeReviewBtn" type="button" data-cursor="Review">★ Write a Review</button>
+  </div>
+  <form id="reviewForm" class="review-form" novalidate hidden>
+    <h3>Your review</h3>
+    <div class="star-row" role="radiogroup" aria-label="Star rating">
+      <span class="star-label">Tap your rating</span>
+      <div class="stars" id="starRow"></div>
+      <span class="mono star-word" id="starWord"></span>
+    </div>
+    <div class="review-grid">
+      <label>Your name<input name="name" required maxlength="60" autocomplete="name" placeholder="Your name"></label>
+      <label>What did Rifat build for you?
+        <select name="work" required>
+          <option value="">Choose one…</option>
+          <option>Android App</option><option>E-commerce Website</option><option>Website</option>
+          <option>Web App</option><option>Bug Fix</option><option>Other</option>
+        </select>
+      </label>
+      <label class="wide">Your review<textarea name="text" rows="4" required minlength="10" maxlength="800" placeholder="How was the work? Write in English or Bangla (বাংলায়ও লিখতে পারেন)…"></textarea></label>
+      <label class="wide">Contact (optional, never shown publicly)<input name="contact" maxlength="80" autocomplete="email" placeholder="Email or phone — only Rifat sees this"></label>
+    </div>
+    <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="form-error mono" id="reviewError" role="alert"></p>
+    <button class="btn btn-primary wide-btn" type="submit" id="reviewSubmit">Send review →</button>
+    <p class="mono review-note">Reviews appear on this page after Rifat approves them — usually within a day.</p>
+    <div class="form-success" id="reviewSuccess" aria-live="polite"><span>✓</span><p><strong>Thank you!</strong><br>Your review was sent. It will appear here after Rifat approves it.</p></div>
+  </form>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section" data-rail="10 / FAQ">
+  <div class="sec-head">
+    <p class="mono kicker reveal">10 // QUESTIONS</p>
     <h2 class="reveal">Before you <em>ask</em></h2>
   </div>
   <div class="faq">
@@ -272,10 +316,10 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section contact" data-rail="10 / CONTACT">
+<section id="contact" class="section contact" data-rail="11 / CONTACT">
   <div class="contact-grid">
     <div>
-      <p class="mono kicker reveal">10 // OPEN CHANNEL</p>
+      <p class="mono kicker reveal">11 // OPEN CHANNEL</p>
       <h2 class="reveal">Start a<br><em>project</em></h2>
       <p class="sec-copy reveal">Tell us what you want to exist. The form opens your email app with everything filled in — or skip it and message directly.</p>
       <div class="contact-direct reveal">
@@ -313,7 +357,7 @@
     <div class="foot-brand">RIFAT</div>
     <nav aria-label="Footer">
       <a href="#build">Build</a><a href="#work">Work</a><a href="#milr">Milr</a>
-      <a href="#founder">Founder</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#founder">Founder</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <form id="newsForm" class="news">
       <label class="mono" for="newsInput">LAB DISPATCH — OCCASIONAL, NO SPAM</label>
@@ -335,6 +379,8 @@
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" integrity="sha384-O55L/6rhHr9CFvrxqv5luxOCcmVaBmETbZbJDP+Do8T0pztTACsFBD/IXCNkj7DV" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="js/config.js"></script>
 <script src="js/three-scene.js"></script>
+<script src="js/reviews-data.js"></script>
+<script src="js/reviews.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
